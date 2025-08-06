@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculated</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Calculated</h2>
+        <p class="subheading">Select your calculator</p>
+        <div class="calc-types">
+            <a href="{{ url_for('index') }}">
+                <div class="type {% if sel=='basic' %}selected{% endif %}">123</div>
+            </a>
+            <a href="#">
+                <div class="type"><span class="icon">&#128200;</span></div>
+            </a>
+            <a href="{{ url_for('currency') }}">
+                <div class="type {% if sel=='currency' %}selected{% endif %}">
+                    <span class="icon">$</span>
+                </div>
+            </a>
+            <a href="#">
+                <div class="type"><span class="icon">&#8962;</span></div>
+            </a>
+            <a href="{{ url_for('temperature') }}">
+                <div class="type {% if sel=='temp' %}selected{% endif %}">
+                    <span class="icon">&#x1F321;</span>
+                </div>
+            </a>
+            <a href="#">
+                <div class="type"><span class="icon">&#x1F3B2;</span></div>
+            </a>
+            <a href="#">
+                <div class="type"><span class="icon">&#128267;</span></div>
+            </a>
+            <a href="#">
+                <div class="type"><span class="icon">&#128202;</span></div>
+            </a>
+        </div>
+    </div>
+    <!-- Dynamic Content -->
+    <div class="main">{% block content %}{% endblock %}</div>
+</div>
+</body>
+</html>

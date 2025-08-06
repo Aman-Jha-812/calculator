@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="POST" autocomplete="off" class="currency-form">
+    <div style="font-size: 2em; margin-bottom: 24px; color: #bfc8da;">
+        <span style="background:#222432; border-radius:8px; padding:9px 19px;">
+            <span class="icon" style="font-size:1.3em;vertical-align: middle;">$</span>
+            Currency Converter
+        </span>
+    </div>
+    <div class="currency-row">
+        <input type="number" step="any" name="amount" placeholder="Amount" class="currency-input" required value="{{ amount if amount is defined else '' }}">
+        <select name="from_cur" class="currency-unit">
+            <option value="USD" {% if from_cur=='USD' %}selected{% endif %}>USD ($)</option>
+            <option value="INR" {% if from_cur=='INR' %}selected{% endif %}>INR (₹)</option>
+            <option value="EUR" {% if from_cur=='EUR' %}selected{% endif %}>EUR (€)</option>
+            <option value="GBP" {% if from_cur=='GBP' %}selected{% endif %}>GBP (£)</option>
+            <option value="JPY" {% if from_cur=='JPY' %}selected{% endif %}>JPY (¥)</option>
+        </select>
+        <span style="font-size:1.7em; color:#8fadc5; padding:0 12px;">→</span>
+        <select name="to_cur" class="currency-unit">
+            <option value="USD" {% if to_cur=='USD' %}selected{% endif %}>USD ($)</option>
+            <option value="INR" {% if to_cur=='INR' %}selected{% endif %}>INR (₹)</option>
+            <option value="EUR" {% if to_cur=='EUR' %}selected{% endif %}>EUR (€)</option>
+            <option value="GBP" {% if to_cur=='GBP' %}selected{% endif %}>GBP (£)</option>
+            <option value="JPY" {% if to_cur=='JPY' %}selected{% endif %}>JPY (¥)</option>
+        </select>
+        <button type="submit" class="btn currency-btn" style="width:80px;margin-left:14px;">
+            Convert
+        </button>
+    </div>
+    {% if result is defined and result != "" %}
+    <div class="display" style="background:#313651; margin-top:16px; font-size:2em;">
+        Result: {{ result }} {{ to_cur }}
+    </div>
+    {% endif %}
+</form>
+<div class="recent-label">Recent Conversions</div>
+<div class="recent-calculations">
+    {% if recent %}
+        {% for conv in recent %}
+          <div class="recent-item">
+              {{ conv["from"] }} → {{ conv["to"] }}
+          </div>
+        {% endfor %}
+    {% else %}
+        <div class="recent-item">No recent conversions</div>
+    {% endif %}
+</div>
+{% endblock %}

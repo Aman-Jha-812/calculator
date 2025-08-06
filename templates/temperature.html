@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="POST" autocomplete="off" class="temp-form">
+    <div class="temp-row">
+        <input type="number" step="any" name="value" value="{{ value }}" class="temp-input" required>
+        <select name="from_unit" class="temp-unit">
+            <option value="C" {% if from_unit=="C" %}selected{% endif %}>Celsius (°C)</option>
+            <option value="F" {% if from_unit=="F" %}selected{% endif %}>Fahrenheit (°F)</option>
+            <option value="K" {% if from_unit=="K" %}selected{% endif %}>Kelvin (K)</option>
+        </select>
+        <span style="font-size:1.6em; color:#8fadc5; padding:0 18px;">→</span>
+        <select name="to_unit" class="temp-unit">
+            <option value="C" {% if to_unit=="C" %}selected{% endif %}>Celsius (°C)</option>
+            <option value="F" {% if to_unit=="F" %}selected{% endif %}>Fahrenheit (°F)</option>
+            <option value="K" {% if to_unit=="K" %}selected{% endif %}>Kelvin (K)</option>
+        </select>
+        <button type="submit" class="btn temp-btn" style="width:70px;">Convert</button>
+    </div>
+    {% if result != "" %}
+        <div class="display" style="background: #313651; margin-top:10px;">
+            Result: {{ result }} {{ to_unit }}
+        </div>
+    {% endif %}
+</form>
+<div class="recent-label">Recent Conversions</div>
+<div class="recent-calculations">
+{% for calc in recent %}
+    <div class="recent-item">{{ calc["from"] }} → {{ calc["to"] }}</div>
+{% endfor %}
+</div>
+{% endblock %}
