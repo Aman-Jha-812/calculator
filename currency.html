@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calculated — Currency</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body data-page="currency">
+<div class="container">
+  <div class="sidebar">
+    <h2>Calculated</h2>
+    <p class="subheading">Select your calculator</p>
+    <div class="calc-types">
+      <a href="index.html"><div class="type">123</div></a>
+      <a href="#"><div class="type"><span class="icon">&#128200;</span></div></a>
+      <a href="currency.html"><div class="type selected"><span class="icon">$</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#8962;</span></div></a>
+      <a href="temperature.html"><div class="type"><span class="icon">&#x1F321;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#x1F3B2;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#128267;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#128202;</span></div></a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div style="font-size: 2em; margin-bottom: 24px; color: #bfc8da;">
+      <span style="background:#222432; border-radius:8px; padding:9px 19px;">
+        <span class="icon" style="font-size:1.3em;vertical-align: middle;">$</span>
+        Currency Converter
+      </span>
+    </div>
+
+    <form id="curr-form" class="currency-form">
+      <div class="currency-row">
+        <input id="curr-amount" type="number" step="any" placeholder="Amount" class="currency-input" required>
+        <select id="from-cur" class="currency-unit">
+          <option value="USD">USD ($)</option>
+          <option value="INR">INR (₹)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="JPY">JPY (¥)</option>
+        </select>
+        <span style="font-size:1.7em; color:#8fadc5; padding:0 12px;">→</span>
+        <select id="to-cur" class="currency-unit">
+          <option value="USD">USD ($)</option>
+          <option value="INR">INR (₹)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="JPY">JPY (¥)</option>
+        </select>
+        <button type="submit" class="btn currency-btn" style="width:80px;margin-left:14px;">Convert</button>
+      </div>
+      <div id="curr-result" class="display" style="background:#313651; margin-top:16px; font-size:2em; display:none;"></div>
+    </form>
+
+    <div class="recent-label">Recent Conversions</div>
+    <div class="recent-calculations" id="curr-recent"></div>
+  </div>
+</div>
+<script src="static/app.js"></script>
+</body>
+</html>

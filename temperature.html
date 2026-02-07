@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calculated — Temperature</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body data-page="temperature">
+<div class="container">
+  <div class="sidebar">
+    <h2>Calculated</h2>
+    <p class="subheading">Select your calculator</p>
+    <div class="calc-types">
+      <a href="index.html"><div class="type">123</div></a>
+      <a href="#"><div class="type"><span class="icon">&#128200;</span></div></a>
+      <a href="currency.html"><div class="type"><span class="icon">$</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#8962;</span></div></a>
+      <a href="temperature.html"><div class="type selected"><span class="icon">&#x1F321;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#x1F3B2;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#128267;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#128202;</span></div></a>
+    </div>
+  </div>
+
+  <div class="main">
+    <form id="temp-form" class="temp-form">
+      <div class="temp-row">
+        <input id="temp-value" type="number" step="any" class="temp-input" required>
+        <select id="from-unit" class="temp-unit">
+          <option value="C">Celsius (°C)</option>
+          <option value="F">Fahrenheit (°F)</option>
+          <option value="K">Kelvin (K)</option>
+        </select>
+        <span style="font-size:1.6em; color:#8fadc5; padding:0 18px;">→</span>
+        <select id="to-unit" class="temp-unit">
+          <option value="C">Celsius (°C)</option>
+          <option value="F">Fahrenheit (°F)</option>
+          <option value="K">Kelvin (K)</option>
+        </select>
+        <button type="submit" class="btn temp-btn" style="width:70px;">Convert</button>
+      </div>
+      <div id="temp-result" class="display" style="background: #313651; margin-top:10px; display:none;"></div>
+    </form>
+
+    <div class="recent-label">Recent Conversions</div>
+    <div class="recent-calculations" id="temp-recent"></div>
+  </div>
+</div>
+<script src="static/app.js"></script>
+</body>
+</html>
