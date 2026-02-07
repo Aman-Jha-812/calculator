@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calculated — Basic</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body data-page="index">
+<div class="container">
+  <div class="sidebar">
+    <h2>Calculated</h2>
+    <p class="subheading">Select your calculator</p>
+    <div class="calc-types">
+      <a href="index.html"><div class="type selected">123</div></a>
+      <a href="#"><div class="type"><span class="icon">&#128200;</span></div></a>
+      <a href="currency.html"><div class="type"><span class="icon">$</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#8962;</span></div></a>
+      <a href="temperature.html"><div class="type"><span class="icon">&#x1F321;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#x1F3B2;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#128267;</span></div></a>
+      <a href="#"><div class="type"><span class="icon">&#128202;</span></div></a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div id="calc-root">
+      <input type="hidden" id="expression" value="">
+      <div class="display" id="display">0</div>
+      <div class="buttons-grid" id="buttons-grid">
+        <button class="btn gray" data-action="AC">AC</button>
+        <button class="btn gray" data-action="neg">+/-</button>
+        <button class="btn gray" data-action="%">%</button>
+        <button class="btn op" data-action="/">÷</button>
+
+        <button class="btn" data-action="7">7</button>
+        <button class="btn" data-action="8">8</button>
+        <button class="btn" data-action="9">9</button>
+        <button class="btn op" data-action="*">×</button>
+
+        <button class="btn" data-action="4">4</button>
+        <button class="btn" data-action="5">5</button>
+        <button class="btn" data-action="6">6</button>
+        <button class="btn op" data-action="-">-</button>
+
+        <button class="btn" data-action="1">1</button>
+        <button class="btn" data-action="2">2</button>
+        <button class="btn" data-action="3">3</button>
+        <button class="btn op" data-action="+">+</button>
+
+        <button class="btn zero" data-action="0">0</button>
+        <button class="btn" data-action=".">.</button>
+        <button class="btn eq" data-action="=">=</button>
+      </div>
+
+      <div class="recent-label">Recent Calculations</div>
+      <div class="recent-calculations" id="recent-calculations"></div>
+    </div>
+  </div>
+</div>
+<script src="static/app.js"></script>
+</body>
+</html>
